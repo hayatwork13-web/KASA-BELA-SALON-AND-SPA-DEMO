@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasa Bella Hair Salon & Spa | Luxury Wellness Sanctuary</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind v3 CDN (For static execution) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                bg: '#FFF8FB',
+                bgSecondary: '#FCEEF5',
+                pink: '#D96C9D',
+                rosegold: '#C88A9A',
+                text: '#2C2C2C',
+                muted: '#6F6F6F',
+                card: '#FFFFFF',
+                border: '#F0D7E2',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-brand-bg text-brand-text font-sans selection:bg-brand-pink/20 selection:text-brand-pink">
+
+    <!-- Top Ambient Line -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D96C9D] via-[#C88A9A] to-[#D96C9D] z-[9999]"></div>
+
+    <!-- Header / Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between">
+          
+          <!-- Logo -->
+          <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#D96C9D] to-[#C88A9A] flex items-center justify-center text-white shadow-md">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-[0.15em] text-brand-text leading-none">
+                KASA BELLA
+              </h1>
+              <p class="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-brand-pink font-semibold mt-0.5">
+                Salon & Premium Spa
+              </p>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden md:flex items-center space-x-8">
+            <button onclick="window.scrollToSection('about')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">About</button>
+            <button onclick="window.scrollToSection('services')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">Services</button>
+            <button onclick="window.scrollToSection('signature')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">Signature Spa</button>
+            <button onclick="window.scrollToSection('why-choose-us')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">Why Us</button>
+            <button onclick="window.scrollToSection('testimonials')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">Reviews</button>
+            <button onclick="window.scrollToSection('contact')" class="text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">Contact</button>
+          </nav>
+
+          <!-- CTAs -->
+          <div class="hidden lg:flex items-center space-x-4">
+            <a href="tel:+923337874397" class="flex items-center space-x-2 text-sm font-medium text-brand-text hover:text-brand-pink transition-colors">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-pink"></i>
+              <span>+92 333 7874397</span>
+            </a>
+            <button onclick="window.scrollToSection('booking')" class="bg-brand-pink text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full hover:bg-brand-pink/90 transition-all hover:shadow-md flex items-center space-x-2">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Book Appointment</span>
+            </button>
+          </div>
+
+          <!-- Mobile Actions -->
+          <div class="flex md:hidden items-center space-x-3">
+            <button onclick="window.scrollToSection('booking')" class="bg-brand-pink text-white p-2 rounded-full hover:bg-brand-pink/90 transition-all">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+            </button>
+            <button id="mobile-menu-btn" class="p-2 rounded-lg text-brand-text hover:text-brand-pink transition-colors">
+              <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+              <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-brand-bg border-b border-brand-border absolute top-full left-0 right-0 shadow-lg px-4 pt-4 pb-6 space-y-4">
+        <div class="flex flex-col space-y-3">
+          <button onclick="window.scrollToSection('about')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink border-b border-brand-border/30 pb-2">About</button>
+          <button onclick="window.scrollToSection('services')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink border-b border-brand-border/30 pb-2">Services</button>
+          <button onclick="window.scrollToSection('signature')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink border-b border-brand-border/30 pb-2">Signature Spa</button>
+          <button onclick="window.scrollToSection('why-choose-us')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink border-b border-brand-border/30 pb-2">Why Us</button>
+          <button onclick="window.scrollToSection('testimonials')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink border-b border-brand-border/30 pb-2">Reviews</button>
+          <button onclick="window.scrollToSection('contact')" class="text-left py-2 text-base font-medium text-brand-text hover:text-brand-pink pb-2">Contact</button>
+        </div>
+        <div class="pt-2 flex flex-col space-y-3">
+          <a href="tel:+923337874397" class="flex items-center space-x-3 text-base font-medium text-brand-text justify-center py-2 bg-brand-bgSecondary rounded-lg border border-brand-border">
+            <i data-lucide="phone" class="w-5 h-5 text-brand-pink"></i>
+            <span>+92 333 7874397</span>
+          </a>
+          <button onclick="window.scrollToSection('booking')" class="w-full bg-brand-pink text-white text-base font-medium py-3 rounded-lg text-center">
+            Book Appointment
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32 bg-brand-bg flex flex-col items-center">
+      <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-bgSecondary blur-3xl opacity-60 pointer-events-none"></div>
+      <div class="absolute bottom-[-10%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-brand-bgSecondary blur-3xl opacity-50 pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Left -->
+          <div class="lg:col-span-6 flex flex-col text-center lg:text-left items-center lg:items-start">
+            
+            <div class="inline-flex items-center space-x-2 bg-brand-bgSecondary px-4 py-2 rounded-full border border-brand-pink/20 mb-6 shadow-sm">
+              <div class="flex items-center text-brand-pink">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <span class="text-xs font-semibold text-brand-text tracking-wide uppercase font-sans">
+                5.0 Stars (26+ Verified Reviews)
+              </span>
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-brand-text tracking-tight leading-[1.1] mb-6">
+              Luxury Salon & <br class="hidden sm:inline" />
+              <span class="luxury-text-gradient font-semibold">Spa Experience</span>
+            </h2>
+
+            <p class="text-base sm:text-lg text-brand-muted font-light max-w-xl mb-8 leading-relaxed font-sans">
+              Experience premium beauty treatments, luxury hair services, rejuvenating spa therapies, and personalized wellness experiences designed to help you look and feel your best.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+              <button onclick="window.scrollToSection('booking')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-pink text-white font-medium text-sm sm:text-base hover:bg-brand-pink/90 active:scale-95 shadow-md transition-all flex items-center justify-center space-x-2">
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>Book Appointment</span>
+              </button>
+              <a href="https://wa.me/923337874397?text=Hello%20KASA%20BELLA%20HAIR%20SALON%20%26%20SPA%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm sm:text-base active:scale-95 shadow-md transition-all flex items-center justify-center space-x-2">
+                <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                <span>Chat On WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 mt-10 text-brand-muted/80 text-xs font-medium">
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-brand-rosegold"></i>
+                <span>Certified Experts</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand-rosegold"></i>
+                <span>Premium Products</span>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <i data-lucide="flame" class="w-4 h-4 text-brand-rosegold"></i>
+                <span>Modern Spa Care</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right (Cards instead of Images) -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mt-12 lg:mt-0 w-full">
+            
+            <!-- Card 1: Luxury Spa Experience -->
+            <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between h-60 relative overflow-hidden group luxury-card-glow cursor-pointer" onclick="window.scrollToSection('signature')">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-brand-bgSecondary rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110 duration-500"></div>
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center mb-4 text-brand-pink border border-brand-pink/10">
+                  <i data-lucide="flame" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-brand-text mb-2">Luxury Spa Experience</h3>
+                <p class="text-xs text-brand-muted leading-relaxed font-sans font-light">
+                  Rejuvenating aromatherapy and stress-relief massage therapies designed for total physiological rest and recovery.
+                </p>
+              </div>
+              <span class="text-[10px] font-semibold text-brand-pink uppercase tracking-widest mt-4 flex items-center group-hover:translate-x-1 transition-transform">
+                View Details &rarr;
+              </span>
+            </div>
+
+            <!-- Card 2: Premium Hair Studio -->
+            <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between h-60 relative overflow-hidden group luxury-card-glow cursor-pointer" onclick="window.scrollToSection('services')">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-brand-bgSecondary rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110 duration-500"></div>
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center mb-4 text-brand-pink border border-brand-pink/10">
+                  <i data-lucide="scissors" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-brand-text mb-2">Premium Hair Studio</h3>
+                <p class="text-xs text-brand-muted leading-relaxed font-sans font-light">
+                  Couture haircutting, customized fashion coloring, and high-performance reconstruction treatments by elite hair artisans.
+                </p>
+              </div>
+              <span class="text-[10px] font-semibold text-brand-pink uppercase tracking-widest mt-4 flex items-center group-hover:translate-x-1 transition-transform">
+                Explore Studio &rarr;
+              </span>
+            </div>
+
+            <!-- Card 3: Wellness Experience -->
+            <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between h-60 relative overflow-hidden group luxury-card-glow cursor-pointer" onclick="window.scrollToSection('services')">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-brand-bgSecondary rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110 duration-500"></div>
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center mb-4 text-brand-pink border border-brand-pink/10">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-brand-text mb-2">Wellness Experience</h3>
+                <p class="text-xs text-brand-muted leading-relaxed font-sans font-light">
+                  Custom facial skin nutrition, organic micro-peels, and luxury pampering rituals tailored to your skin signature.
+                </p>
+              </div>
+              <span class="text-[10px] font-semibold text-brand-pink uppercase tracking-widest mt-4 flex items-center group-hover:translate-x-1 transition-transform">
+                Learn More &rarr;
+              </span>
+            </div>
+
+            <!-- Card 4: Client Satisfaction -->
+            <div class="bg-gradient-to-tr from-brand-pink to-brand-rosegold text-white p-6 sm:p-8 rounded-2xl shadow-md flex flex-col justify-between h-60 relative overflow-hidden group cursor-pointer" onclick="window.scrollToSection('testimonials')">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110 duration-500"></div>
+              <div class="relative z-10">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center mb-4 text-white">
+                  <i data-lucide="star" class="w-5 h-5 fill-current text-amber-300"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold mb-2">5.0 Star Standard</h3>
+                <p class="text-xs text-white/90 leading-relaxed font-sans font-light">
+                  Consistently rated 5 stars on Google by 26+ verified local clients for outstanding aesthetic results and personal hospitality.
+                </p>
+              </div>
+              <div class="flex items-center space-x-2 mt-4">
+                <div class="flex text-amber-300">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-widest">
+                  Verified Reviews
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Us Section -->
+    <section id="about" class="py-20 lg:py-28 bg-brand-bgSecondary relative reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 animate-fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- About Left -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block">
+              Our Philosophy
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-text leading-tight">
+              A Private Sanctuary of <br />
+              <span class="luxury-text-gradient font-italic">Indulgent Luxury</span>
+            </h2>
+            <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed font-sans">
+              Kasa Bella Hair Salon & Spa is Hyderabad’s premier destination for high-end self-care. Since inception, our mission has been to provide a transcendent beauty experience that nurtures both physical glamour and deep psychological relaxation.
+            </p>
+            <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed font-sans">
+              We stand against standard, hurried treatments. Every moment in Kasa Bella is tailored to the individual. Our atmosphere features low ambient acoustics, soft luxury lighting, premium rose-scented air diffusers, and state-of-the-art hygiene protocols.
+            </p>
+
+            <!-- Brand Jewel Card -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-sm mt-8 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-brand-pink to-brand-rosegold"></div>
+              <div class="flex items-start space-x-4">
+                <div class="text-brand-pink mt-0.5"><i data-lucide="check-circle-2" class="w-6 h-6"></i></div>
+                <div>
+                  <h4 className="font-serif text-base font-bold text-brand-text">Hyderabad’s 5.0 Star Jewel</h4>
+                  <p class="text-xs text-brand-muted font-sans mt-1 leading-relaxed">
+                    Our team brings international training and certifications to the Latifabad unit, raising local salon care to world-class standards.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Right -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink mb-4 border border-brand-pink/15">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-semibold text-brand-text mb-2 font-serif">Luxury Beauty Experience</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-sans font-light">
+                  An exquisite sanctuary where premium beauty rituals meet complete stress relief and tranquility.
+                </p>
+              </div>
+
+              <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink mb-4 border border-brand-pink/15">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-semibold text-brand-text mb-2 font-serif">Professional Stylists</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-sans font-light">
+                  Master hair artisans who translate modern global runway trends into bespoke styles for your face shape.
+                </p>
+              </div>
+
+              <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink mb-4 border border-brand-pink/15">
+                  <i data-lucide="award" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-semibold text-brand-text mb-2 font-serif">Spa Specialists</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-sans font-light">
+                  Certified therapeutic practitioners trained in holistic anatomy, massage wellness, and facial diagnostics.
+                </p>
+              </div>
+
+              <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink mb-4 border border-brand-pink/15">
+                  <i data-lucide="shield" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-semibold text-brand-text mb-2 font-serif">Premium Products</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-sans font-light">
+                  We formulate and apply exclusively premium, organic, toxic-free and luxury beauty compounds.
+                </p>
+              </div>
+
+              <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all sm:col-span-2">
+                <div class="w-10 h-10 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink mb-4 border border-brand-pink/15">
+                  <i data-lucide="user-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-semibold text-brand-text mb-2 font-serif">Personalized Client Care</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-sans font-light">
+                  Every reservation begins with an active physical assessment to adapt products, style, and treatments exactly to your skin and hair signature.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Premium Services Section -->
+    <section id="services" class="py-20 lg:py-28 bg-brand-bg relative overflow-hidden reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block mb-3">Service Menu</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text mb-4">
+            Our Premium <span class="luxury-text-gradient">Treatment Collections</span>
+          </h2>
+          <div class="w-16 h-0.5 bg-brand-pink mx-auto mb-6"></div>
+          <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed">
+            All Kasa Bella beauty services are conducted by experienced, certified specialists using the absolute highest tier of clinically approved aesthetic products.
+          </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          
+          <!-- Hair Cutting & Styling -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Hair Cutting & Styling</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 3,500+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Consultation, luxury botanical hair wash, precision architectural cut, blowdry, and bespoke style sculpting.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Designer Haircut & Styling')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Hair Treatments -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Hair Treatments</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 6,500+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Infusion of bio-active lipids, protein reconstructors, and deep hydration sealers to cure parched hair.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Organic Hair Nourishing Treatment')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Keratin Treatment -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Keratin Treatment</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 14,000</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Premium smoothing formula designed to rebuild tensile strength, eradicate frizz, and deliver mirror shine.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Signature Keratin Smooth Infusion')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Hair Coloring -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Hair Coloring</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 12,500</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Balayage, ombre, or high-definition highlights using certified low-ammonia formulas that protect the hair fibers.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Haute Couture Hair Coloring')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Spa Treatments -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Spa Treatments</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 8,000+</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Full body restorative session utilizing heated biological oils, custom rose blends, and stress relief.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Relaxation Aromatherapy Therapy')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Relaxation Therapy -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Relaxation Therapy</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 11,500</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Intensive localized massage therapy designed to alleviate chronic stiffness and release muscle tension.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Rejuvenating Deep Tissue Spa')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Facial Services -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Facial Services</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 8,500</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Medical-grade vacuum exfoliation, hydration pore infusion, and deep micro-current lift for immediate radiance.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Advanced Hydra-Glow Facial')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Skincare Treatments -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Skincare Treatments</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 12,000</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Premium nano-gold foil, elastin synthesis induction, and lymphatic facial drainage for anti-aging results.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Gold Radiance Collagen Facial')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Manicure & Pedicure -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border p-6 flex flex-col justify-between hover:shadow-md transition-all relative group">
+            <div>
+              <div class="flex justify-between items-start gap-4 mb-4">
+                <h3 class="font-serif text-lg font-bold text-brand-text">Manicure & Pedicure</h3>
+                <span class="text-sm font-semibold text-brand-pink font-mono">PKR 6,000</span>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6">
+                Deep cuticle therapy, organic salt scrub, massage masks, premium paraffin wax, and precision polish.
+              </p>
+            </div>
+            <button onclick="window.selectServiceAndScroll('Luxury Spa Manicure & Pedicure')" class="w-full text-xs font-semibold py-2.5 rounded-full bg-brand-bgSecondary text-brand-pink border border-brand-pink/20 hover:bg-brand-pink hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span>Book Treatment</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Signature Spa Experience Section -->
+    <section id="signature" class="py-20 lg:py-28 bg-brand-bgSecondary relative reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block mb-3">Exclusive Packages</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text mb-4">
+            Signature <span class="luxury-text-gradient">Spa Experiences</span>
+          </h2>
+          <div class="w-16 h-0.5 bg-brand-pink mx-auto mb-6"></div>
+          <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed">
+            Meticulously developed wellness journeys that integrate clinical results with deep relaxation. Discover Kasa Bella’s top-voted guest rituals.
+          </p>
+        </div>
+
+        <!-- Experiences Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Experience 1 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#FFF1F6] to-[#FFE4F0] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Top Rated</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">90 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">Luxury Hair Transformation</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Premium Makeover</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Face shape contour analysis</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Fiber-repair botanical wash</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Bespoke hair design cut & dry</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Organic gloss oil sealing</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 6,500</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('Luxury Hair Transformation')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#FFF5F1] to-[#FEE7DC] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Smooth & shine</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">180 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">Premium Keratin Treatment</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Frizz Defense</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Deep amino-protein infusion</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Precision flat-iron seal</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Formalide-free certified formula</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> 4-6 months humidity protection</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 15,000</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('Premium Keratin Treatment')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#F3F9F6] to-[#E2F2EB] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Aesthetic Radiance</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">75 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">Signature Facial Experience</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Collagen Boosting</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Marine enzymatic scrub</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Detoxifying botanical steam</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Lipids facial massage therapy</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> 24k gold luminizing jelly mask</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 9,000</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('Signature Facial Experience')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 4 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#F5F2FA] to-[#E9E2F5] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Total rest</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">90 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">Relaxation Spa Session</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Aromatherapy Ritual</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Organic eucalyptus essence</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Warm volcanic Basalt stones</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Rhythmic Swedish full body rub</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Post-session herbal rose tea</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 12,000</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('Relaxation Spa Session')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 5 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#FFF1F6] to-[#FCEEF5] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Ultimate Pamper</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">240 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">Beauty Wellness Package</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Bridal & Event Bundle</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Full signature glowing facial</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Premium aromatherapy spa session</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Hair cut, washing & styling</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Luxury spa Mani-Pedi</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 25,000</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('Beauty Wellness Package')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 6 -->
+          <div class="bg-brand-card rounded-2xl border border-brand-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden relative group">
+            <div class="p-6 bg-gradient-to-br from-[#FCF9F2] to-[#F5ECE2] border-b border-brand-border/45">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-brand-pink/10 text-brand-pink px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Private Suite</span>
+                <span class="text-[10px] font-mono text-brand-muted uppercase tracking-widest">150 mins</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-brand-text">VIP Salon Experience</h3>
+              <p class="text-[10px] text-brand-rosegold uppercase tracking-widest font-semibold mt-0.5">Master Colorist Care</p>
+            </div>
+            <div class="p-6 flex flex-grow flex-col justify-between">
+              <ul class="space-y-2.5 mb-6">
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Customized Balayage / Highlights</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Deep structural amino peptide seal</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Private master studio cabin</li>
+                <li class="flex items-start text-xs text-brand-muted"><i data-lucide="check" class="w-4 h-4 text-brand-pink shrink-0 mr-1.5 mt-0.5"></i> Elite snacks & herbal tea</li>
+              </ul>
+              <div class="pt-4 border-t border-brand-border/40 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-brand-muted uppercase block">All-Inclusive</span>
+                  <span class="text-base font-bold text-brand-text font-mono">PKR 18,000</span>
+                </div>
+                <button onclick="window.selectServiceAndScroll('VIP Salon Experience')" class="bg-brand-pink text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-brand-pink/90 transition-all">Book Now</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-16 text-brand-muted text-xs font-medium text-center bg-brand-card py-4 px-6 rounded-full border border-brand-border max-w-2xl mx-auto shadow-xs">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+          <span>Our VIP Guarantee: If you are not 100% satisfied with your service, your personal specialist will re-sculpt it immediately.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Why Choose Us Section -->
+    <section id="why-choose-us" class="py-20 lg:py-28 bg-brand-bg relative overflow-hidden reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <div class="lg:col-span-4 space-y-6 text-center lg:text-left">
+            <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block">Our Excellence</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text leading-tight">
+              Why Kasa Bella <br class="hidden lg:inline" />
+              is Hyderabad’s <br class="hidden lg:inline" />
+              <span class="luxury-text-gradient font-italic">Prime Destination</span>
+            </h2>
+            <div class="w-16 h-0.5 bg-brand-pink mx-auto lg:mx-0 mb-6"></div>
+            <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed font-sans">
+              We have painstakingly built a culture of wellness and precise aesthetic detail that separates Kasa Bella from conventional local hair salons. From custom aromatherapy scents to clinical-level tool sanitation, we care for you thoroughly.
+            </p>
+
+            <div class="bg-brand-bgSecondary p-5 rounded-2xl border border-brand-pink/15 inline-flex items-center space-x-4 mt-4">
+              <div class="bg-brand-pink text-white rounded-xl w-12 h-12 flex items-center justify-center font-bold text-lg font-mono">5.0</div>
+              <div class="text-left">
+                <p class="text-xs font-bold text-brand-text">Unparalleled Quality</p>
+                <p class="text-[10px] text-brand-muted uppercase tracking-wider mt-0.5">Tested & Approved by Guests</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Certified Beauty Experts</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  All aesthetic therapists hold master clinical certifications and undergo regular professional audits.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Professional Stylists</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  Our couture team possesses global training, ensuring elite precision haircuts and color formulations.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="droplet" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Premium Products</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  We strictly apply organic, toxin-free, chemically safe premium hair and dermal formulations.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Luxury Experience</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  Featuring private relaxation suites, premium herbal tea bars, soft lighting, and total tranquility.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Hygienic Environment</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  Absolute medical-grade sanitation of styling tools, single-use linens, and clean active air filtration.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border flex items-start space-x-4 hover:border-brand-pink transition-all">
+              <div class="w-10 h-10 rounded-xl bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 border border-brand-pink/10">
+                <i data-lucide="smile" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-brand-text font-serif mb-1">Client Satisfaction</h3>
+                <p class="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                  Unblemished 5.0 Google Rating backed by genuine local guest reviews praising our care.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Testimonials Section -->
+    <section id="testimonials" class="py-20 lg:py-28 bg-brand-bgSecondary relative reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block mb-3">Guest Testimonials</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text mb-4">
+            Words From Our <span class="luxury-text-gradient">Cherished Clients</span>
+          </h2>
+          <div class="w-16 h-0.5 bg-brand-pink mx-auto mb-6"></div>
+          <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed">
+            Discover why Kasa Bella Hair Salon & Spa maintains a consistent 5.0-star rating from local guests who value premium luxury care.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Testimonial 1 -->
+          <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-brand-text">Sanam Baloch</h3>
+                  <div class="flex items-center space-x-1 text-xs text-brand-muted mt-0.5">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Verified Guest</span>
+                  </div>
+                </div>
+                <div class="flex text-amber-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6 italic">
+                "I booked the Premium Keratin Treatment and was blown away by the service. The stylists at Latifabad Unit 9 are highly professional. My hair has never felt this soft, shiny, and completely frizz-free! They served delicious green tea during my treatment, and the hygiene levels are impeccable."
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border/45 flex items-center justify-between text-brand-rosegold text-xs font-semibold uppercase">
+              <span class="bg-brand-bgSecondary px-3 py-1 rounded-full text-[10px] border border-brand-pink/10">Keratin Treatment</span>
+              <span class="text-[10px] text-brand-muted">2 weeks ago</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-brand-text">Ayesha Khan</h3>
+                  <div class="flex items-center space-x-1 text-xs text-brand-muted mt-0.5">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Verified Guest</span>
+                  </div>
+                </div>
+                <div class="flex text-amber-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6 italic">
+                "The Hydra-Glow Facial is amazing. I can see a visible difference in my skin texture. It feels deeply hydrated and looks glowing. The spa therapist explained every product before applying, which was very reassuring. Hyderabad needed a luxury spa destination like Kasa Bella!"
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border/45 flex items-center justify-between text-brand-rosegold text-xs font-semibold uppercase">
+              <span class="bg-brand-bgSecondary px-3 py-1 rounded-full text-[10px] border border-brand-pink/10">Hydra-Glow Facial</span>
+              <span class="text-[10px] text-brand-muted">3 weeks ago</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-brand-text">Zainab Raza</h3>
+                  <div class="flex items-center space-x-1 text-xs text-brand-muted mt-0.5">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Verified Guest</span>
+                  </div>
+                </div>
+                <div class="flex text-amber-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6 italic">
+                "I got a designer haircut and hair color transformation. They did a detailed face-shape assessment and selected the perfect rose gold shade. It looks incredibly rich and blends seamlessly. I am very picky about my hair, but Kasa Bella earned my absolute trust!"
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border/45 flex items-center justify-between text-brand-rosegold text-xs font-semibold uppercase">
+              <span class="bg-brand-bgSecondary px-3 py-1 rounded-full text-[10px] border border-brand-pink/10">Hair Cut & Color</span>
+              <span class="text-[10px] text-brand-muted">1 month ago</span>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="bg-brand-card p-6 sm:p-8 rounded-2xl border border-brand-border shadow-xs hover:shadow-md transition-all relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-brand-text">Maria Qureshi</h3>
+                  <div class="flex items-center space-x-1 text-xs text-brand-muted mt-0.5">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Verified Guest</span>
+                  </div>
+                </div>
+                <div class="flex text-amber-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-brand-muted font-light leading-relaxed mb-6 italic">
+                "The Relaxation Aromatherapy Spa Session was heaven on earth. The suite is silent, smells of lavender and roses, and features beautiful low ambient lighting. The hot stones melted away all the tension in my back. Extremely professional specialists. Will definitely return next week!"
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-border/45 flex items-center justify-between text-brand-rosegold text-xs font-semibold uppercase">
+              <span class="bg-brand-bgSecondary px-3 py-1 rounded-full text-[10px] border border-brand-pink/10">Aromatherapy Spa</span>
+              <span class="text-[10px] text-brand-muted">1 month ago</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-16 bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 max-w-3xl mx-auto shadow-xs">
+          <div class="flex items-center space-x-4">
+            <div class="bg-brand-bgSecondary rounded-full w-12 h-12 flex items-center justify-center text-brand-pink shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-base font-bold text-brand-text">Join 26+ Thrilled Visitors</h4>
+              <p class="text-xs text-brand-muted font-sans mt-0.5">We are proud to serve Hyderabad with an unblemished premium standard.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/923337874397?text=Hello%20KASA%20BELLA%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="text-xs font-bold text-brand-pink hover:text-brand-pink/80 flex items-center space-x-1.5 shrink-0">
+            <span>Read All Google Reviews</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. Appointment CTA / Booking Form Section -->
+    <section id="booking" class="py-20 lg:py-28 bg-brand-bg relative overflow-hidden reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <div class="lg:col-span-5 space-y-6 text-center lg:text-left">
+            <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block">Reservations</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text leading-tight">
+              Secure Your <br />
+              <span class="luxury-text-gradient font-italic">Indulgent Escape</span>
+            </h2>
+            <div class="w-16 h-0.5 bg-brand-pink mx-auto lg:mx-0 mb-6"></div>
+            <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed">
+              Step away from the rush of daily life. Enter a private sanctuary where high-end cosmetology and therapeutic physical massage merge.
+            </p>
+
+            <div class="space-y-4 pt-4">
+              <div class="flex items-start space-x-3 text-left">
+                <div class="w-5 h-5 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 mt-0.5"><span>✓</span></div>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-semibold text-brand-text">Zero Wait Time Booking</h4>
+                  <p class="text-xs text-brand-muted">Your specialist will be dedicated entirely to you during your booked slot.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3 text-left">
+                <div class="w-5 h-5 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 mt-0.5"><span>✓</span></div>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-semibold text-brand-text">Free Hair-Care Consultation</h4>
+                  <p class="text-xs text-brand-muted">Complimentary diagnostic review included in every haircutting and coloring session.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3 text-left">
+                <div class="w-5 h-5 rounded-full bg-brand-bgSecondary flex items-center justify-center text-brand-pink shrink-0 mt-0.5"><span>✓</span></div>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-semibold text-brand-text">Aroma & Tea Service</h4>
+                  <p class="text-xs text-brand-muted">Complimentary signature herbal teas and rose aromatherapy diffusers during spa visits.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-brand-bgSecondary p-5 rounded-2xl border border-brand-border text-left">
+              <p class="text-xs text-brand-muted">Direct Booking Assistance</p>
+              <div class="flex items-center space-x-2 mt-1">
+                <span class="text-sm font-semibold text-brand-text">WhatsApp Helpline:</span>
+                <a href="https://wa.me/923337874397" class="text-sm font-bold text-brand-pink hover:underline">+92 333 7874397</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-brand-card rounded-3xl p-6 sm:p-10 border border-brand-border shadow-md relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-pink via-brand-rosegold to-brand-pink"></div>
+              
+              <!-- Active Booking Form -->
+              <form id="appointment-booking-form" class="space-y-6">
+                <div class="text-center sm:text-left">
+                  <h3 class="font-serif text-2xl font-bold text-brand-text">Book Appointment Desk</h3>
+                  <p class="text-xs text-brand-muted mt-1">Submit your parameters to prepare your private treatment cabin.</p>
+                </div>
+
+                <div id="booking-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs flex items-center space-x-2">
+                  <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                  <span>Please fill out all fields.</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-brand-text uppercase block">Full Name</label>
+                    <div class="relative">
+                      <i data-lucide="user" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-brand-muted"></i>
+                      <input type="text" id="booking-name" placeholder="e.g. Sanam Baloch" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" required />
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-brand-text uppercase block">Phone / WhatsApp</label>
+                    <div class="relative">
+                      <i data-lucide="phone" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-brand-muted"></i>
+                      <input type="tel" id="booking-phone" placeholder="e.g. +92 333 7874397" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-brand-text uppercase block">Select Treatment / Service</label>
+                  <div class="relative">
+                    <i data-lucide="sparkles" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-brand-muted"></i>
+                    <select id="booking-service-select" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink appearance-none cursor-pointer" required>
+                      <option value="">-- Choose service --</option>
+                      <option value="Designer Haircut & Styling">Designer Haircut & Styling</option>
+                      <option value="Organic Hair Nourishing Treatment">Organic Hair Nourishing Treatment</option>
+                      <option value="Signature Keratin Smooth Infusion">Signature Keratin Smooth Infusion</option>
+                      <option value="Haute Couture Hair Coloring">Haute Couture Hair Coloring</option>
+                      <option value="Relaxation Aromatherapy Therapy">Relaxation Aromatherapy Therapy</option>
+                      <option value="Rejuvenating Deep Tissue Spa">Rejuvenating Deep Tissue Spa</option>
+                      <option value="Advanced Hydra-Glow Facial">Advanced Hydra-Glow Facial</option>
+                      <option value="Gold Radiance Collagen Facial">Gold Radiance Collagen Facial</option>
+                      <option value="Luxury Spa Manicure & Pedicure">Luxury Spa Manicure & Pedicure</option>
+                      <option value="Luxury Hair Transformation">Luxury Hair Transformation</option>
+                      <option value="Premium Keratin Treatment">Premium Keratin Treatment</option>
+                      <option value="Signature Facial Experience">Signature Facial Experience</option>
+                      <option value="Relaxation Spa Session">Relaxation Spa Session</option>
+                      <option value="Beauty Wellness Package">Beauty Wellness Package</option>
+                      <option value="VIP Salon Experience">VIP Salon Experience</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-brand-text uppercase block">Preferred Date</label>
+                    <div class="relative">
+                      <i data-lucide="calendar" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-brand-muted"></i>
+                      <input type="date" id="booking-date" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" required />
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-brand-text uppercase block">Preferred Time Slot</label>
+                    <div class="relative">
+                      <i data-lucide="clock" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-brand-muted"></i>
+                      <select id="booking-time" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 pl-11 pr-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink appearance-none cursor-pointer" required>
+                        <option value="">-- Choose Time --</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                        <option value="06:00 PM">06:00 PM</option>
+                        <option value="07:00 PM">07:00 PM</option>
+                        <option value="08:00 PM">08:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-brand-text uppercase block">Special Requests (Optional)</label>
+                  <textarea id="booking-notes" rows="3" placeholder="e.g. Sensitive skin / Request Ayesha as my therapist" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 px-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-pink hover:bg-brand-pink/90 text-white font-semibold py-4 rounded-xl text-sm sm:text-base shadow-md transition-all flex items-center justify-center space-x-2">
+                  <i data-lucide="check-circle" class="w-5 h-5"></i>
+                  <span>Proceed with Reservation</span>
+                </button>
+              </form>
+
+              <!-- Success State -->
+              <div id="booking-success-state" class="hidden text-center py-6 space-y-6 animate-pulse-soft">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mx-auto border-4 border-emerald-50">
+                  <i data-lucide="check-circle" class="w-8 h-8"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-bold text-brand-text">Slot Prepared Successfully!</h3>
+                  <p class="text-xs sm:text-sm text-brand-muted mt-1">To lock in your requested time slot, click below to sync details to WhatsApp.</p>
+                </div>
+
+                <div class="bg-brand-bgSecondary p-5 rounded-2xl border border-brand-border text-left space-y-2.5 max-w-md mx-auto text-xs sm:text-sm font-sans">
+                  <div class="flex justify-between border-b border-brand-border/50 pb-2">
+                    <span class="text-brand-muted">Guest:</span>
+                    <span id="summary-name" class="font-semibold text-brand-text">-</span>
+                  </div>
+                  <div class="flex justify-between border-b border-brand-border/50 pb-2">
+                    <span class="text-brand-muted">Service:</span>
+                    <span id="summary-service" class="font-semibold text-brand-pink">-</span>
+                  </div>
+                  <div class="flex justify-between border-b border-brand-border/50 pb-2">
+                    <span class="text-brand-muted">Date:</span>
+                    <span id="summary-date" class="font-semibold text-brand-text">-</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-brand-muted">Time:</span>
+                    <span id="summary-time" class="font-semibold text-brand-text">-</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-3 justify-center pt-4">
+                  <a id="confirm-whatsapp-btn" href="#" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-semibold text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                    <span>Confirm via WhatsApp Now</span>
+                  </a>
+                  <button onclick="window.resetBookingForm()" class="text-xs font-semibold text-brand-muted hover:text-brand-pink">Book Another Slot</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-brand-bgSecondary relative reveal-on-scroll">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-semibold text-brand-pink tracking-[0.25em] uppercase block mb-3">Get in touch</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-text mb-4">
+            Contact & <span class="luxury-text-gradient">Salon Coordinates</span>
+          </h2>
+          <div class="w-16 h-0.5 bg-brand-pink mx-auto mb-6"></div>
+          <p class="text-sm sm:text-base text-brand-muted font-light leading-relaxed">
+            Have an inquiry or wish to schedule a private spa event? Our concierge desk is standing by to serve you.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Contact Left -->
+          <div class="lg:col-span-5 space-y-8">
+            
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border space-y-4">
+              <h3 class="font-serif text-lg font-bold text-brand-text">Direct Concierge Lines</h3>
+              
+              <a href="tel:+923337874397" class="flex items-center justify-between p-4 bg-brand-bgSecondary hover:bg-brand-pink/5 border border-brand-border rounded-xl transition-all group">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-full bg-brand-pink/10 flex items-center justify-center text-brand-pink"><i data-lucide="phone" class="w-4.5 h-4.5"></i></div>
+                  <div>
+                    <p class="text-[9px] text-brand-muted uppercase font-bold">Call Our Desk</p>
+                    <p class="text-sm font-bold text-brand-text">+92 333 7874397</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-brand-pink">Call Now &rarr;</span>
+              </a>
+
+              <a href="https://wa.me/923337874397?text=Hello%20KASA%20BELLA%20HAIR%20SALON%20%26%20SPA%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="flex items-center justify-between p-4 bg-brand-bgSecondary hover:bg-brand-pink/5 border border-brand-border rounded-xl transition-all group">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600"><i data-lucide="message-circle" class="w-4.5 h-4.5 fill-current"></i></div>
+                  <div>
+                    <p class="text-[9px] text-brand-muted uppercase font-bold">WhatsApp Chat</p>
+                    <p class="text-sm font-bold text-brand-text">Instant Assistance</p>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-emerald-600">Chat Now &rarr;</span>
+              </a>
+            </div>
+
+            <!-- Hours -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs">
+              <h3 class="font-serif text-lg font-bold text-brand-text mb-4 flex items-center space-x-2">
+                <i data-lucide="clock" class="w-5 h-5 text-brand-pink"></i>
+                <span>Business Hours</span>
+              </h3>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="flex justify-between border-b border-brand-border/40 pb-2"><span class="text-brand-text font-medium">Monday - Friday</span><span class="text-brand-muted font-mono">11:00 AM - 09:00 PM</span></div>
+                <div class="flex justify-between border-b border-brand-border/40 pb-2"><span class="text-brand-text font-medium">Saturday</span><span class="text-brand-muted font-mono">11:00 AM - 08:00 PM</span></div>
+                <div class="flex justify-between"><span class="text-brand-text font-medium">Sunday</span><span class="text-brand-muted font-mono">12:00 PM - 07:00 PM</span></div>
+              </div>
+            </div>
+
+            <!-- Stylish Location Card (No Iframe Map) -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-brand-border shadow-xs relative overflow-hidden group">
+              <h3 class="font-serif text-lg font-bold text-brand-text mb-4 flex items-center space-x-2">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-pink"></i>
+                <span>Find Us In Hyderabad</span>
+              </h3>
+              <div class="h-40 bg-brand-bgSecondary rounded-xl border border-brand-border mb-4 p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 opacity-[0.06] pointer-events-none">
+                  <div class="w-full h-full border-b border-brand-pink border-r border-brand-pink grid grid-cols-4 grid-rows-4"></div>
+                </div>
+                <div class="bg-brand-card/90 p-2.5 rounded-lg shadow-xs max-w-[85%]">
+                  <p class="text-[10px] font-bold text-brand-text leading-tight">KASA BELLA</p>
+                  <p class="text-[9px] text-brand-muted leading-tight mt-0.5">Latifabad Unit No. 9, Latifabad Unit 9, Hyderabad</p>
+                </div>
+                <div class="flex justify-between items-end relative z-10">
+                  <span class="text-[9px] text-brand-muted font-mono">25.3582° N, 68.3475° E</span>
+                  <a href="https://maps.google.com/?q=Kasa+Bella+Hair+Salon+and+Spa+Latifabad+Unit+9+Hyderabad" target="_blank" class="bg-brand-pink text-white text-[10px] font-bold px-3 py-1.5 rounded-full flex items-center space-x-1 hover:bg-brand-pink/95 shadow-xs">
+                    <i data-lucide="navigation" class="w-3 h-3 fill-current"></i>
+                    <span>Get Directions</span>
+                  </a>
+                </div>
+              </div>
+              <p class="text-xs text-brand-muted leading-relaxed">
+                9955+Q33 Azan, Latifabad Unit No. 9, Latifabad Unit 9, Hyderabad, 17000, Pakistan
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Contact Right Form -->
+          <div class="lg:col-span-7 bg-brand-card rounded-3xl p-6 sm:p-10 border border-brand-border shadow-xs">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-text mb-2">Send Message Desk</h3>
+            <p class="text-xs text-brand-muted mb-6">Have wedding bookings or custom event inquiries? Email us directly.</p>
+
+            <div id="contact-success-alert" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-xl flex items-center space-x-2 text-xs sm:text-sm mb-6">
+              <i data-lucide="check-circle" class="w-5 h-5 shrink-0 text-emerald-600"></i>
+              <span>Thank you! Your message has been submitted. We will review and email you back shortly.</span>
+            </div>
+
+            <form id="contact-inquiry-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-brand-text block">Full Name *</label>
+                  <input type="text" id="contact-name" placeholder="Sanam Baloch" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 px-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" required />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-semibold text-brand-text block">Email Address *</label>
+                  <input type="email" id="contact-email" placeholder="sanam@example.com" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 px-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" required />
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-brand-text block">Subject</label>
+                <input type="text" placeholder="Bridal Packages / Group Spa Events" class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 px-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink" />
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs font-semibold text-brand-text block">Detailed Message *</label>
+                <textarea id="contact-message" rows="5" placeholder="List your specific goals or custom booking queries..." class="w-full bg-brand-bgSecondary border border-brand-border rounded-xl py-3 px-4 text-xs sm:text-sm focus:outline-none focus:border-brand-pink resize-none" required></textarea>
+              </div>
+              <button type="submit" class="w-full bg-brand-pink hover:bg-brand-pink/90 text-white font-semibold py-4 rounded-xl text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center space-x-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Submit Inquiry Form</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-text text-white/90 pt-16 pb-8 relative overflow-hidden border-t border-brand-border/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-12 border-b border-white/10">
+          
+          <div class="md:col-span-5 space-y-4">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-pink to-brand-rosegold flex items-center justify-center text-white">
+                <i data-lucide="heart" class="w-4.5 h-4.5"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-xl font-bold tracking-[0.15em] text-white">KASA BELLA</h3>
+                <p class="text-[8px] tracking-[0.3em] uppercase text-brand-pink font-semibold">Salon & Premium Spa</p>
+              </div>
+            </div>
+            <p class="text-xs text-white/60 font-light leading-relaxed max-w-sm">
+              Hyderabad’s premier multi-treatment destination combining clinical physical aesthetics with holistic physiological rest. Indulge in designer hair styles, premium smoothing therapies, and high-performance spa sessions.
+            </p>
+            <div class="flex items-center space-x-3 pt-2">
+              <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-white/5 hover:bg-brand-pink/20 hover:text-brand-pink border border-white/15 flex items-center justify-center transition-all"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+              <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full bg-white/5 hover:bg-brand-pink/20 hover:text-brand-pink border border-white/15 flex items-center justify-center transition-all"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+              <a href="https://wa.me/923337874397" target="_blank" class="w-8 h-8 rounded-full bg-white/5 hover:bg-emerald-600/20 hover:text-emerald-500 border border-white/15 flex items-center justify-center transition-all"><i data-lucide="message-circle" class="w-4 h-4 fill-current"></i></a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 space-y-4 text-left">
+            <h4 class="font-serif text-sm font-bold tracking-wider text-brand-pink uppercase">Quick Navigation</h4>
+            <div class="flex flex-col space-y-2.5 text-xs text-white/60 font-medium">
+              <button onclick="window.scrollToSection('about')" class="hover:text-white transition-colors text-left">About Our Sanctuary</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Treatment Catalog</button>
+              <button onclick="window.scrollToSection('signature')" class="hover:text-white transition-colors text-left">Signature Packages</button>
+              <button onclick="window.scrollToSection('why-choose-us')" class="hover:text-white transition-colors text-left">Why Choose Us</button>
+              <button onclick="window.scrollToSection('testimonials')" class="hover:text-white transition-colors text-left">Guest Reviews</button>
+              <button onclick="window.scrollToSection('contact')" class="hover:text-white transition-colors text-left">Contact & Map</button>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-4 text-left">
+            <h4 class="font-serif text-sm font-bold tracking-wider text-brand-pink uppercase">Our Collections</h4>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-white/60">
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Hair Design</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Hair Nutrition</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Keratin Smooth</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Balayage Color</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Aroma Massage</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Hydra Facials</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Spa Mani-Pedi</button>
+              <button onclick="window.scrollToSection('services')" class="hover:text-white transition-colors text-left">Elite Bundles</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+          <div>
+            <p>&copy; 2026 KASA BELLA HAIR SALON & SPA. All Rights Reserved.</p>
+            <p class="mt-1 font-light">Latifabad Unit No. 9, Latifabad Unit 9, Hyderabad, Pakistan.</p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-white/40 font-medium">5.0 Star Rated Salon & Spa</span>
+            <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-10 h-10 rounded-full bg-white/5 hover:bg-brand-pink hover:text-white flex items-center justify-center border border-white/10 transition-all"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/923337874397?text=Hello%20KASA%20BELLA%20HAIR%20SALON%20%26%20SPA%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 hover:scale-105 active:scale-95 text-white p-4 rounded-full shadow-lg transition-all flex items-center justify-center group">
+      <span class="absolute -top-1 -right-1 flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-pink-500"></span>
+      </span>
+      <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+      <span class="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-500 whitespace-nowrap text-xs font-semibold tracking-wide">
+        Direct Booking
+      </span>
+    </a>
+
+    <!-- Custom Script Integration -->
+    <script src="script.js"></script>
+  </body>
+</html>

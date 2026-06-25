@@ -1,0 +1,89 @@
+/* Custom styles for KASA BELLA HAIR SALON & SPA */
+
+:root {
+  --brand-bg: #FFF8FB;
+  --brand-bg-secondary: #FCEEF5;
+  --brand-pink: #D96C9D;
+  --brand-rosegold: #C88A9A;
+  --brand-text: #2C2C2C;
+  --brand-muted: #6F6F6F;
+  --brand-card: #FFFFFF;
+  --brand-border: #F0D7E2;
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Luxury visual patterns */
+.luxury-gradient {
+  background: linear-gradient(135deg, var(--brand-bg) 0%, var(--brand-bg-secondary) 100%);
+}
+
+.luxury-text-gradient {
+  background: linear-gradient(135deg, var(--brand-pink) 0%, var(--brand-rosegold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, var(--brand-pink) 0%, var(--brand-rosegold) 50%, #E8B4C0 100%);
+}
+
+/* Custom scrollbar to match the pink rosegold aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--brand-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-rosegold);
+}
+
+/* Interactive card glowing outlines */
+.luxury-card-glow {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--brand-pink);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.luxury-card-glow:hover::after {
+  opacity: 0.4;
+}
+
+/* Smooth fade-in scroll animation classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}

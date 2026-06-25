@@ -1,0 +1,6 @@
+{
+  "name": "Kasa Bella Hair Salon & Spa",
+  "description": "A premium luxury salon and spa website for KASA BELLA HAIR SALON & SPA, designed for high-end self-care, wellness experiences, and conversion-focused appointments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
